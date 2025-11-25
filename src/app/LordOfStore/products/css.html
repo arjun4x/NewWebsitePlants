@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Cheat Sheet for Beginners</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .intro {
+            padding: 20px;
+            background: #eef2f7;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .intro p {
+            margin-bottom: 15px;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .category {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #2575fc;
+            border-bottom: 2px solid #eef2f7;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        h3 {
+            color: #6a11cb;
+            margin: 15px 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .property {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .property:last-child {
+            border-bottom: none;
+        }
+        
+        .property-name {
+            font-weight: bold;
+            color: #2575fc;
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+        
+        .property-values {
+            color: #555;
+            margin: 5px 0;
+            font-family: monospace;
+            background: #f9f9f9;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        
+        .example {
+            background: #f0f4f8;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            border-left: 3px solid #6a11cb;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: #2575fc;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #1a5fd8;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CSS Cheat Sheet for Beginners</h1>
+            <p class="subtitle">Everything you need to know to style your HTML pages</p>
+        </header>
+        
+        <section class="intro">
+            <p>This CSS cheat sheet contains the most commonly used properties with examples. Use it as a quick reference while designing your web pages.</p>
+            <p><strong>How to use CSS:</strong> Add a &lt;style&gt; tag in your HTML head section, or create a separate .css file and link it using &lt;link rel="stylesheet" href="style.css"&gt;.</p>
+        </section>
+        
+        <div class="content">
+            <!-- Text & Fonts Category -->
+            <div class="category">
+                <h2>Text & Fonts</h2>
+                
+                <div class="property">
+                    <div class="property-name">color</div>
+                    <div class="property-values">color: red | #FF0000 | rgb(255,0,0)</div>
+                    <div class="example">p { color: blue; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">font-family</div>
+                    <div class="property-values">font-family: Arial, sans-serif;</div>
+                    <div class="example">body { font-family: "Helvetica Neue", Arial, sans-serif; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">font-size</div>
+                    <div class="property-values">font-size: 16px | 1em | 100% | large</div>
+                    <div class="example">h1 { font-size: 2rem; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">font-weight</div>
+                    <div class="property-values">font-weight: normal | bold | 100-900</div>
+                    <div class="example">strong { font-weight: bold; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">text-align</div>
+                    <div class="property-values">text-align: left | right | center | justify</div>
+                    <div class="example">.center { text-align: center; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">text-decoration</div>
+                    <div class="property-values">text-decoration: none | underline | line-through</div>
+                    <div class="example">a { text-decoration: none; }</div>
+                </div>
+            </div>
+            
+            <!-- Box Model Category -->
+            <div class="category">
+                <h2>Box Model</h2>
+                
+                <div class="property">
+                    <div class="property-name">width & height</div>
+                    <div class="property-values">width: 100px | 50% | auto</div>
+                    <div class="example">.box { width: 300px; height: 200px; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">margin</div>
+                    <div class="property-values">margin: 10px | 10px 20px | 5px 10px 15px 20px</div>
+                    <div class="example">div { margin: 20px auto; } /* top/bottom: 20px, left/right: auto */</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">padding</div>
+                    <div class="property-values">padding: 10px | 10px 20px | 5px 10px 15px 20px</div>
+                    <div class="example">.card { padding: 15px; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">border</div>
+                    <div class="property-values">border: 1px solid black;</div>
+                    <div class="example">img { border: 2px dashed #ccc; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">box-sizing</div>
+                    <div class="property-values">box-sizing: content-box | border-box</div>
+                    <div class="example">* { box-sizing: border-box; } /* includes padding & border in width/height */</div>
+                </div>
+            </div>
+            
+            <!-- Background Category -->
+            <div class="category">
+                <h2>Background</h2>
+                
+                <div class="property">
+                    <div class="property-name">background-color</div>
+                    <div class="property-values">background-color: white | #FFFFFF | transparent</div>
+                    <div class="example">header { background-color: #f8f8f8; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">background-image</div>
+                    <div class="property-values">background-image: url('image.jpg');</div>
+                    <div class="example">.hero { background-image: url('background.jpg'); }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">background-size</div>
+                    <div class="property-values">background-size: cover | contain | 100% 100%</div>
+                    <div class="example">.banner { background-size: cover; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">background-position</div>
+                    <div class="property-values">background-position: center | top left | 50% 50%</div>
+                    <div class="example">.profile { background-position: center; }</div>
+                </div>
+            </div>
+            
+            <!-- Layout Category -->
+            <div class="category">
+                <h2>Layout</h2>
+                
+                <div class="property">
+                    <div class="property-name">display</div>
+                    <div class="property-values">display: block | inline | inline-block | flex | grid | none</div>
+                    <div class="example">.menu { display: flex; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">position</div>
+                    <div class="property-values">position: static | relative | absolute | fixed | sticky</div>
+                    <div class="example">.navbar { position: fixed; top: 0; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">top, right, bottom, left</div>
+                    <div class="property-values">top: 10px | 5% | auto</div>
+                    <div class="example">.modal { position: absolute; top: 50%; left: 50%; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">float</div>
+                    <div class="property-values">float: left | right | none</div>
+                    <div class="example">img { float: left; margin-right: 15px; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">z-index</div>
+                    <div class="property-values">z-index: 1 | 10 | 100 | auto</div>
+                    <div class="example">.dropdown { z-index: 1000; }</div>
+                </div>
+            </div>
+            
+            <!-- Flexbox Category -->
+            <div class="category">
+                <h2>Flexbox</h2>
+                
+                <div class="property">
+                    <div class="property-name">display: flex</div>
+                    <div class="property-values">display: flex;</div>
+                    <div class="example">.container { display: flex; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">flex-direction</div>
+                    <div class="property-values">flex-direction: row | row-reverse | column | column-reverse</div>
+                    <div class="example">.vertical-menu { flex-direction: column; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">justify-content</div>
+                    <div class="property-values">justify-content: flex-start | center | flex-end | space-between</div>
+                    <div class="example">.navbar { justify-content: space-between; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">align-items</div>
+                    <div class="property-values">align-items: stretch | flex-start | center | flex-end</div>
+                    <div class="example">.card { align-items: center; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">flex-wrap</div>
+                    <div class="property-values">flex-wrap: nowrap | wrap | wrap-reverse</div>
+                    <div class="example">.gallery { flex-wrap: wrap; }</div>
+                </div>
+            </div>
+            
+            <!-- Colors & Units Category -->
+            <div class="category">
+                <h2>Colors & Units</h2>
+                
+                <h3>Color Formats</h3>
+                <div class="property">
+                    <div class="property-name">Named colors</div>
+                    <div class="property-values">red, blue, green, black, white, etc.</div>
+                    <div class="example">h1 { color: navy; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">Hexadecimal</div>
+                    <div class="property-values">#RRGGBB or #RGB</div>
+                    <div class="example">.primary { color: #1a73e8; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">RGB/RGBA</div>
+                    <div class="property-values">rgb(red, green, blue) or rgba(red, green, blue, alpha)</div>
+                    <div class="example">.transparent { background: rgba(0,0,0,0.5); }</div>
+                </div>
+                
+                <h3>Common Units</h3>
+                <div class="property">
+                    <div class="property-name">px</div>
+                    <div class="property-values">Pixels - absolute measurement</div>
+                    <div class="example">.border { border-width: 2px; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">%</div>
+                    <div class="property-values">Percentage - relative to parent element</div>
+                    <div class="example">.half { width: 50%; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">em & rem</div>
+                    <div class="property-values">Relative to font size (em) or root font size (rem)</div>
+                    <div class="example">.large { font-size: 1.5rem; }</div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-name">vw & vh</div>
+                    <div class="property-values">Viewport width and height</div>
+                    <div class="example">.hero { height: 100vh; }</div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>This CSS cheat sheet is designed to help beginners quickly reference common CSS properties.</p>
+            <a href="#" class="download-btn" onclick="window.print()">Print This Cheat Sheet</a>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete CSS Cheat Sheet with Visual Examples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #e63946;
+            --gray: #adb5bd;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .intro {
+            padding: 25px;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .intro p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            padding: 25px;
+            background: white;
+        }
+        
+        .category {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 1.7rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 20px 0 12px;
+            font-size: 1.3rem;
+            padding-left: 10px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .property {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .property:last-child {
+            border-bottom: none;
+        }
+        
+        .property-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .property-name {
+            font-weight: bold;
+            color: var(--primary);
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            background: #f0f4ff;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        .default-value {
+            color: var(--danger);
+            font-size: 0.9rem;
+            font-weight: bold;
+            background: #fff5f5;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        
+        .property-values {
+            color: #555;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid var(--success);
+        }
+        
+        .guidance {
+            background: #e7f5ff;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+            border-left: 3px solid var(--success);
+        }
+        
+        .visual-example {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .example-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .example-title i {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+        
+        .demo-box {
+            width: 100%;
+            height: 100px;
+            background: #f8f9fa;
+            border: 1px dashed #adb5bd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .demo-element {
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-text {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .color-swatch {
+            display: flex;
+            margin: 10px 0;
+        }
+        
+        .color-sample {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            margin-right: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+        }
+        
+        .color-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: var(--dark);
+            color: white;
+            border-radius: 0 0 10px 10px;
+            margin-top: 20px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .download-btn:hover {
+            background: #d0006f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* Specific visual examples */
+        .margin-demo .demo-element {
+            background: var(--primary);
+            margin: 20px;
+        }
+        
+        .padding-demo .demo-element {
+            background: var(--success);
+            padding: 20px;
+        }
+        
+        .border-demo .demo-element {
+            background: var(--warning);
+            border: 5px solid var(--danger);
+        }
+        
+        .flex-demo {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .flex-demo .demo-element {
+            flex: 1;
+            background: var(--primary);
+        }
+        
+        .position-demo {
+            position: relative;
+            height: 120px;
+        }
+        
+        .position-demo .demo-element {
+            position: absolute;
+            background: var(--accent);
+        }
+        
+        .position-demo .demo-element:nth-child(1) {
+            top: 10px;
+            left: 10px;
+        }
+        
+        .position-demo .demo-element:nth-child(2) {
+            top: 30px;
+            left: 30px;
+            background: var(--success);
+        }
+        
+        .transform-demo .demo-element {
+            background: var(--secondary);
+            transform: rotate(10deg) scale(0.9);
+        }
+        
+        .transition-demo .demo-element {
+            background: var(--primary);
+            width: 50px;
+            height: 50px;
+            transition: all 0.5s ease;
+        }
+        
+        .transition-demo:hover .demo-element {
+            width: 100%;
+            height: 80px;
+            background: var(--accent);
+            border-radius: 25px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-palette"></i> Complete CSS Cheat Sheet</h1>
+            <p class="subtitle">Visual reference with examples, default values, and usage guidance for beginners</p>
+        </header>
+        
+        <section class="intro">
+            <p>This comprehensive CSS reference includes visual examples, default values, and practical guidance for each property. Hover over the transition example to see it in action!</p>
+            <div class="tip">
+                <strong>Pro Tip:</strong> Use the browser's Developer Tools (F12) to experiment with CSS properties on any webpage.
+            </div>
+        </section>
+        
+        <div class="content">
+            <!-- Text & Fonts Category -->
+            <div class="category">
+                <h2><i class="fas fa-font"></i> Text & Fonts</h2>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">color</div>
+                        <div class="default-value">Default: depends on browser</div>
+                    </div>
+                    <div class="property-values">Values: red | #FF0000 | rgb(255,0,0) | rgba(255,0,0,0.5)</div>
+                    <div class="guidance">Sets the text color. Use named colors, HEX, RGB, or HSL values.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div class="demo-text" style="color: #e63946;">This text has a custom color</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">font-family</div>
+                        <div class="default-value">Default: depends on browser</div>
+                    </div>
+                    <div class="property-values">Values: Arial, Helvetica, sans-serif | "Times New Roman", serif</div>
+                    <div class="guidance">Specify font family. Always provide fallback fonts separated by commas.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div class="demo-text" style="font-family: 'Courier New', monospace;">This text uses a monospace font</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">font-size</div>
+                        <div class="default-value">Default: medium (16px typically)</div>
+                    </div>
+                    <div class="property-values">Values: 16px | 1em | 100% | large | larger</div>
+                    <div class="guidance">Sets text size. Use px for fixed sizes, em/rem for relative sizes, % for percentages.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div class="demo-text" style="font-size: 24px;">Large text (24px)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">text-align</div>
+                        <div class="default-value">Default: left (for LTR languages)</div>
+                    </div>
+                    <div class="property-values">Values: left | right | center | justify</div>
+                    <div class="guidance">Aligns text horizontally within its container.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div class="demo-text" style="text-align: center;">This text is centered</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Box Model Category -->
+            <div class="category">
+                <h2><i class="fas fa-square"></i> Box Model</h2>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">margin</div>
+                        <div class="default-value">Default: 0</div>
+                    </div>
+                    <div class="property-values">Values: 10px | 10px 20px | 5px 10px 15px 20px | auto</div>
+                    <div class="guidance">Creates space outside the element's border. Shorthand: top, right, bottom, left.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box margin-demo">
+                            <div class="demo-element">This box has margin</div>
+                        </div>
+                        <div class="demo-text">The blue space around the element represents margin</div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">padding</div>
+                        <div class="default-value">Default: 0</div>
+                    </div>
+                    <div class="property-values">Values: 10px | 10px 20px | 5px 10px 15px 20px</div>
+                    <div class="guidance">Creates space inside the element, between content and border.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box padding-demo">
+                            <div class="demo-element">This box has padding</div>
+                        </div>
+                        <div class="demo-text">The green space inside the element represents padding</div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">border</div>
+                        <div class="default-value">Default: none</div>
+                    </div>
+                    <div class="property-values">Values: 1px solid black | 2px dashed #ccc | 5px dotted red</div>
+                    <div class="guidance">Shorthand for border-width, border-style, and border-color.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box border-demo">
+                            <div class="demo-element">This box has a border</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">box-sizing</div>
+                        <div class="default-value">Default: content-box</div>
+                    </div>
+                    <div class="property-values">Values: content-box | border-box</div>
+                    <div class="guidance">border-box includes padding and border in element's total width/height.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div style="width: 200px; padding: 20px; border: 5px solid #4361ee; background: #f8f9fa; margin: 0 auto;">
+                                content-box (default)
+                            </div>
+                            <div style="width: 200px; padding: 20px; border: 5px solid #4361ee; background: #f8f9fa; margin: 10px auto; box-sizing: border-box;">
+                                border-box
+                            </div>
+                        </div>
+                        <div class="demo-text">Both boxes have same CSS width, but different box-sizing</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Layout Category -->
+            <div class="category">
+                <h2><i class="fas fa-th"></i> Layout</h2>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">display</div>
+                        <div class="default-value">Default: inline | block (depends on element)</div>
+                    </div>
+                    <div class="property-values">Values: block | inline | inline-block | flex | grid | none</div>
+                    <div class="guidance">Determines how an element is displayed. flex and grid enable modern layouts.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div style="display: inline-block; background: #4361ee; color: white; padding: 10px; margin: 5px;">
+                                inline-block
+                            </div>
+                            <div style="display: inline-block; background: #3a0ca3; color: white; padding: 10px; margin: 5px;">
+                                inline-block
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">position</div>
+                        <div class="default-value">Default: static</div>
+                    </div>
+                    <div class="property-values">Values: static | relative | absolute | fixed | sticky</div>
+                    <div class="guidance">Defines positioning method. Use with top, right, bottom, left properties.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box position-demo">
+                            <div class="demo-element">Positioned</div>
+                            <div class="demo-element">Elements</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">z-index</div>
+                        <div class="default-value">Default: auto</div>
+                    </div>
+                    <div class="property-values">Values: 1 | 10 | 100 | auto</div>
+                    <div class="guidance">Controls stacking order of positioned elements. Higher values appear in front.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box position-demo">
+                            <div class="demo-element" style="z-index: 1; background: #4361ee; top: 15px; left: 15px;">z-index: 1</div>
+                            <div class="demo-element" style="z-index: 2; background: #f72585; top: 30px; left: 30px;">z-index: 2</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flexbox Category -->
+            <div class="category">
+                <h2><i class="fas fa-th-large"></i> Flexbox</h2>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">display: flex</div>
+                        <div class="default-value">Default: not applied</div>
+                    </div>
+                    <div class="property-values">Values: flex | inline-flex</div>
+                    <div class="guidance">Enables flexbox layout for direct children of this element.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div class="flex-demo">
+                                <div class="demo-element">Flex</div>
+                                <div class="demo-element">Items</div>
+                                <div class="demo-element">Here</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">justify-content</div>
+                        <div class="default-value">Default: flex-start</div>
+                    </div>
+                    <div class="property-values">Values: flex-start | center | flex-end | space-between | space-around</div>
+                    <div class="guidance">Aligns flex items along the main axis (horizontally by default).</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div style="display: flex; justify-content: space-between;">
+                                <div class="demo-element" style="background: #4361ee;">Item 1</div>
+                                <div class="demo-element" style="background: #3a0ca3;">Item 2</div>
+                                <div class="demo-element" style="background: #7209b7;">Item 3</div>
+                            </div>
+                        </div>
+                        <div class="demo-text">justify-content: space-between</div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">align-items</div>
+                        <div class="default-value">Default: stretch</div>
+                    </div>
+                    <div class="property-values">Values: stretch | flex-start | center | flex-end</div>
+                    <div class="guidance">Aligns flex items along the cross axis (vertically by default).</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div style="display: flex; align-items: center; height: 100%;">
+                                <div class="demo-element" style="background: #4361ee; height: 60px;">Item 1</div>
+                                <div class="demo-element" style="background: #3a0ca3; height: 40px;">Item 2</div>
+                                <div class="demo-element" style="background: #7209b7; height: 80px;">Item 3</div>
+                            </div>
+                        </div>
+                        <div class="demo-text">align-items: center</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Colors & Background Category -->
+            <div class="category">
+                <h2><i class="fas fa-fill-drip"></i> Colors & Background</h2>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">background-color</div>
+                        <div class="default-value">Default: transparent</div>
+                    </div>
+                    <div class="property-values">Values: white | #FFFFFF | rgb(255,255,255) | transparent</div>
+                    <div class="guidance">Sets the background color of an element.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div style="background-color: #4cc9f0; height: 100%; display: flex; justify-content: center; align-items: center;">
+                                Element with background color
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">background-image</div>
+                        <div class="default-value">Default: none</div>
+                    </div>
+                    <div class="property-values">Values: url('image.jpg') | linear-gradient(red, blue)</div>
+                    <div class="guidance">Sets one or more background images. Can use gradients.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div style="background: linear-gradient(45deg, #4361ee, #f72585); height: 100%; display: flex; justify-content: center; align-items: center; color: white;">
+                                Gradient background
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Color Formats</h3>
+                <div class="color-swatch">
+                    <div class="color-sample" style="background: red;">Named</div>
+                    <div class="color-info">
+                        <strong>Named colors:</strong> red, blue, green, etc.
+                    </div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="color-sample" style="background: #4361ee;">HEX</div>
+                    <div class="color-info">
+                        <strong>HEX:</strong> #RRGGBB or #RGB (shorthand)
+                    </div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="color-sample" style="background: rgb(67, 97, 238);">RGB</div>
+                    <div class="color-info">
+                        <strong>RGB:</strong> rgb(red, green, blue) 0-255
+                    </div>
+                </div>
+                
+                <div class="color-swatch">
+                    <div class="color-sample" style="background: rgba(67, 97, 238, 0.7);">RGBA</div>
+                    <div class="color-info">
+                        <strong>RGBA:</strong> rgb(red, green, blue, alpha) alpha: 0-1
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Effects & Animation Category -->
+            <div class="category">
+                <h2><i class="fas fa-magic"></i> Effects & Animation</h2>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">transform</div>
+                        <div class="default-value">Default: none</div>
+                    </div>
+                    <div class="property-values">Values: rotate(45deg) | scale(1.5) | translateX(50px) | skew(10deg)</div>
+                    <div class="guidance">Applies 2D or 3D transformations to an element.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box transform-demo">
+                            <div class="demo-element">Transformed element</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">transition</div>
+                        <div class="default-value">Default: all 0s ease 0s</div>
+                    </div>
+                    <div class="property-values">Values: all 0.3s ease | width 0.5s, height 0.5s</div>
+                    <div class="guidance">Defines transition between states. Specify property, duration, timing function, delay.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example (hover to see effect)</div>
+                        <div class="demo-box transition-demo">
+                            <div class="demo-element">Hover me!</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property">
+                    <div class="property-header">
+                        <div class="property-name">box-shadow</div>
+                        <div class="default-value">Default: none</div>
+                    </div>
+                    <div class="property-values">Values: 2px 2px 5px gray | 0 0 10px rgba(0,0,0,0.5)</div>
+                    <div class="guidance">Adds shadow effects around an element's frame. Values: h-offset v-offset blur spread color.</div>
+                    <div class="visual-example">
+                        <div class="example-title"><i class="fas fa-eye"></i> Visual Example</div>
+                        <div class="demo-box">
+                            <div style="background: white; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); height: 100%; display: flex; justify-content: center; align-items: center;">
+                                Element with box shadow
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>This comprehensive CSS cheat sheet includes visual examples, default values, and usage guidance.</p>
+            <a href="#" class="download-btn" onclick="window.print()"><i class="fas fa-print"></i> Print This Cheat Sheet</a>
+        </footer>
+    </div>
+</body>
+</html>

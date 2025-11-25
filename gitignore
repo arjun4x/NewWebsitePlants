@@ -1,0 +1,80 @@
+# ----------------------------------------------------------------------
+# 1. DEPENDENCY DIRECTORIES (Crucial for all Node projects)
+# ----------------------------------------------------------------------
+
+# Ignore all 'node_modules' directories, regardless of depth or location
+# This covers the root, the Express folder, and the Next.js folder.
+**/node_modules
+
+# pnpm dependencies cache
+.pnpm-store
+
+# ----------------------------------------------------------------------
+# 2. NEXT.JS SPECIFIC IGNORES (Frontend Build)
+# ----------------------------------------------------------------------
+
+# The Next.js build output directory
+/.next/
+
+# Next.js static export directory (if you use 'next export' or 'next build && next export')
+/out/
+
+# Vercel/Next.js persistent cache/state
+.next-cache/
+
+# Turborepo caching (If you use a monorepo tool like Turborepo)
+/.turbo/
+
+# ----------------------------------------------------------------------
+# 3. ENVIRONMENT & CONFIG FILES (Crucial for security)
+# ----------------------------------------------------------------------
+
+# Local environment files (ALWAYS ignore these, they contain secrets!)
+# Using the * wildcard covers .env.local, .env.development.local, etc.
+.env
+.env.*.local
+.env.local
+
+# You should commit a .env.example or .env.development file
+# to guide other developers on required variables.
+
+# ----------------------------------------------------------------------
+# 4. EXPRESS/NODE.JS SPECIFIC IGNORES (Backend)
+# ----------------------------------------------------------------------
+
+# Compiled JS files (if you are compiling TypeScript/CoffeeScript in the backend)
+# This assumes you compile to a 'dist' or 'build' folder in your Express directory
+/dist
+/build
+
+# Runtime data and logs
+logs
+*.log
+*.pid
+*.seed
+*.lock
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# ----------------------------------------------------------------------
+# 5. OS, IDE & MISC
+# ----------------------------------------------------------------------
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# VS Code IDE files
+.vscode/
+
+# Testing/Coverage Output
+/coverage
+
+# Debugging logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

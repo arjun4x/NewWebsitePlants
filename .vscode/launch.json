@@ -1,0 +1,35 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "node",
+			"request": "attach",
+			"name": "Attach to Next.js (Node 9230)",
+			"port": 9230,
+			"protocol": "inspector",
+			"restart": false,
+			"skipFiles": [
+				"<node_internals>/**",
+				"${workspaceFolder}/**/node_modules/**"
+			],
+			"cwd": "${workspaceFolder}"
+		},
+		{
+			"type": "pwa-chrome",
+			"request": "launch",
+			"name": "Launch Browser (http://localhost:3000)",
+			"url": "http://localhost:3000",
+			"webRoot": "${workspaceFolder}"
+		}
+	],
+	"compounds": [
+		{
+			"name": "Attach Node & Launch Browser",
+			"configurations": [
+				"Attach to Next.js (Node 9230)",
+				"Launch Browser (http://localhost:3000)"
+			]
+		}
+	]
+}
+
